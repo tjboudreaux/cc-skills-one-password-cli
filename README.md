@@ -1,6 +1,46 @@
-# 1Password CLI Skill for Factory / Claude Code
+# 1Password CLI Skill
 
-A comprehensive skill for working with the 1Password CLI (`op` command) - covering secrets management, vault operations, environment injection, shell plugins, service accounts, and CI/CD integration.
+A comprehensive Agent Skills standard skill for the 1Password CLI (`op` command) — covering secrets management, vault operations, environment injection, shell plugins, service accounts, and CI/CD integration.
+
+Works with **Claude Code**, **Factory Droid**, **OpenClaw**, and the **Vercel Labs Skills CLI** (`npx skills`).
+
+## Quick Install
+
+### Vercel Skills CLI (Recommended)
+
+```bash
+npx skills add tjboudreaux/cc-skills-one-password-cli
+```
+
+### Claude Code
+
+```bash
+git clone https://github.com/tjboudreaux/cc-skills-one-password-cli.git
+cp -r cc-skills-one-password-cli/.claude/skills/tools-1password-cli ~/.claude/skills/
+```
+
+### Factory Droid
+
+```bash
+git clone https://github.com/tjboudreaux/cc-skills-one-password-cli.git
+cp -r cc-skills-one-password-cli/.factory/skills/tools-1password-cli ~/.factory/skills/
+```
+
+### OpenClaw
+
+```bash
+git clone https://github.com/tjboudreaux/cc-skills-one-password-cli.git
+cp -r cc-skills-one-password-cli/.agents/skills/tools-1password-cli ~/.agents/skills/
+```
+
+### Manual (any platform)
+
+```bash
+curl -o SKILL.md \
+  https://raw.githubusercontent.com/tjboudreaux/cc-skills-one-password-cli/main/SKILL.md
+```
+
+Place the downloaded `SKILL.md` into your platform's skill discovery directory.
 
 ## What This Skill Does
 
@@ -13,45 +53,6 @@ This skill provides expert guidance for:
 - **Service Accounts**: Creating and managing automated access for CI/CD pipelines
 - **CI/CD Integration**: GitHub Actions, GitLab CI, Docker, and container workflows
 - **Security Best Practices**: Proper secrets hygiene and access patterns
-
-## Coverage vs Reference Skill
-
-This skill is a 10x improvement over the [reference skill](https://github.com/research-developer/1password-cli-skill):
-
-| Feature | Reference | This Skill |
-|---------|-----------|------------|
-| Basic read/write | ✓ | ✓ |
-| Environment injection | ✓ | ✓ |
-| Service accounts | Basic | Full (create, permissions, expiry) |
-| Shell plugins | ✗ | ✓ (50+ plugins) |
-| Vault management | ✗ | ✓ (CRUD, permissions) |
-| Document operations | ✗ | ✓ |
-| Item sharing | ✗ | ✓ |
-| CI/CD examples | Basic | GitHub Actions, GitLab, Docker |
-| Category templates | ✗ | ✓ |
-| Troubleshooting | Basic | Comprehensive |
-| Decision tree | ✗ | ✓ |
-| Quick reference | ✗ | ✓ |
-
-## Installation
-
-### Factory CLI (Recommended)
-
-```bash
-# Install as project skill
-cp -r .factory/skills/tools-1password-cli ~/.factory/skills/
-
-# Or keep as project skill
-# Already in .factory/skills/tools-1password-cli
-```
-
-### Manual Installation for Claude Code
-
-```bash
-mkdir -p ~/.claude/skills/1password-cli
-curl -o ~/.claude/skills/1password-cli/SKILL.md \
-  https://raw.githubusercontent.com/YOUR_USERNAME/cc-skills-one-password-cli/main/.factory/skills/tools-1password-cli/skill.md
-```
 
 ## Prerequisites
 
@@ -107,7 +108,16 @@ The skill activates when you ask about:
 
 ## Documentation
 
-The full skill documentation is in [`.factory/skills/tools-1password-cli/skill.md`](.factory/skills/tools-1password-cli/skill.md).
+The full skill documentation is in [`SKILL.md`](SKILL.md).
+
+## Platform Discovery
+
+| Platform | Discovery Path | Resolution |
+|----------|---------------|------------|
+| Claude Code | `.claude/skills/tools-1password-cli/SKILL.md` | Symlink → root `SKILL.md` |
+| Factory Droid | `.factory/skills/tools-1password-cli/SKILL.md` | Symlink → root `SKILL.md` |
+| OpenClaw | `.agents/skills/tools-1password-cli/SKILL.md` | Symlink → root `SKILL.md` |
+| Vercel Skills CLI | Root `SKILL.md` | Direct |
 
 ## License
 
@@ -118,6 +128,8 @@ MIT License - see [LICENSE](LICENSE) for details.
 1. Fork the repository
 2. Create a feature branch
 3. Submit a pull request
+
+**Note:** Edit only the root `SKILL.md` — all platform paths are symlinks to it.
 
 ## Links
 
